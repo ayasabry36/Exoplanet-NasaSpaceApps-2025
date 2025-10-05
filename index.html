@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanet Explorer - Discover New Worlds</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Cosmic Background Effects -->
+    <div class="cosmic-background">
+        <div class="stars"></div>
+        <div class="cosmic-particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="nav-logo-text">🌌 Exoplanet Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#explore" class="nav-link">Explore</a></li>
+                <li><a href="#learn" class="nav-link">Learn</a></li>
+                <li><a href="#play" class="nav-link">Play</a></li>
+                <li><a href="#tools" class="nav-link">Tools</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-planet">
+                <div class="planet-3d"></div>
+                <div class="orbital-ring"></div>
+            </div>
+            <div class="hero-text">
+                <h1 class="hero-title">Explore New Worlds</h1>
+                <p class="hero-subtitle">Learn, Play, and Contribute to Science</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">6,000+</span>
+                        <span class="stat-label">Confirmed Planets</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">85</span>
+                        <span class="stat-label">Habitable Zone</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">200</span>
+                        <span class="stat-label">JWST Observed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-cards">
+            <div class="feature-card" data-section="explore">
+                <h3>🔭 Explore</h3>
+                <p>Interactive 3D visualization of exoplanets and star systems</p>
+            </div>
+            <div class="feature-card" data-section="learn">
+                <h3>🧠 Learn</h3>
+                <p>Discover how astronomers find planets around distant stars</p>
+            </div>
+            <div class="feature-card" data-section="play">
+                <h3>🎮 Play</h3>
+                <p>Hunt for exoplanets and test your astronomical knowledge</p>
+            </div>
+            <div class="feature-card" data-section="tools">
+                <h3>🛠️ Tools</h3>
+                <p>Analyze real light curve data and detect transiting planets</p>
+            </div>
+        <br>
+        <div class="hero-cta">
+            <a href="simulation\Simulation.html" class="btn btn--primary btn--lg">
+                🚀 Take a journey to Exoplanets World
+            </a>
+        </div>
+</div>
+    </section>
+
+    <!-- Explore Section -->
+    <section id="explore" class="section">
+        <div class="container">
+            <h2 class="section-title">Exoplanet Data Explorer</h2>
+            
+            <div class="explore-controls">
+                <div class="filter-panel">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <label for="habitability-filter">Habitability Score:</label>
+                        <input type="range" id="habitability-filter" min="0" max="10" value="0" step="0.1">
+                        <span id="habitability-value">0+</span>
+                    </div>
+                    <div class="filter-group">
+                        <label for="method-filter">Discovery Method:</label>
+                        <select id="method-filter">
+                            <option value="all">All Methods</option>
+                            <option value="Transit">Transit</option>
+                            <option value="Radial Velocity">Radial Velocity</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="size-filter">Planet Size:</label>
+                        <select id="size-filter">
+                            <option value="all">All Sizes</option>
+                            <option value="earth-like">Earth-like</option>
+                            <option value="super-earth">Super-Earth</option>
+                            <option value="gas-giant">Gas Giant</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-panel">
+                    <input type="text" id="planet-search" placeholder="Search exoplanets..." class="form-control">
+                </div>
+            </div>
+
+            <div class="solar-system-view">
+                <div class="system-container">
+                    <div class="star-center"></div>
+                    <div class="habitable-zone"></div>
+                    <div id="planets-container"></div>
+                </div>
+            </div>
+
+            <div class="planet-grid" id="planet-grid">
+                <!-- Planets will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn Section -->
+    <section id="learn" class="section">
+        <div class="container">
+            <h2 class="section-title">Discovery Methods Hub</h2>
+            
+            <div class="discovery-methods">
+                <div class="method-card" data-method="transit">
+                    <h3>Transit Method</h3>
+                    <div class="method-visual">
+                        <div class="transit-demo">
+                            <div class="star-transit"></div>
+                            <div class="planet-transit"></div>
+                        </div>
+                        <div class="light-curve-demo">
+                            <canvas id="transit-chart" width="300" height="150"></canvas>
+                        </div>
+                    </div>
+                    <p>Detects planets by measuring dimming when they pass in front of their star</p>
+                    <div class="method-stats">
+                        <span class="success-rate">~90% of discoveries</span>
+                    </div>
+                </div>
+
+                <div class="method-card" data-method="radial-velocity">
+                    <h3>Radial Velocity</h3>
+                    <div class="method-visual">
+                        <div class="rv-demo">
+                            <div class="wobbling-star"></div>
+                            <div class="invisible-planet"></div>
+                        </div>
+                        <div class="velocity-chart">
+                            <canvas id="rv-chart" width="300" height="150"></canvas>
+                        </div>
+                    </div>
+                    <p>Detects planets by measuring star's wobble caused by gravitational pull</p>
+                    <div class="method-stats">
+                        <span class="success-rate">~15% of discoveries</span>
+                    </div>
+                </div>
+
+                <div class="method-card" data-method="direct-imaging">
+                    <h3>Direct Imaging</h3>
+                    <div class="method-visual">
+                        <div class="imaging-demo">
+                            <div class="blocked-star"></div>
+                            <div class="visible-planet"></div>
+                            <div class="coronagraph"></div>
+                        </div>
+                    </div>
+                    <p>Directly photographs planets by blocking starlight</p>
+                    <div class="method-stats">
+                        <span class="success-rate">~1% of discoveries</span>
+                    </div>
+                </div>
+
+                <div class="method-card" data-method="microlensing">
+                    <h3>Gravitational Microlensing</h3>
+                    <div class="method-visual">
+                        <div class="lensing-demo">
+                            <div class="background-star"></div>
+                            <div class="lensing-star"></div>
+                            <div class="magnified-light"></div>
+                        </div>
+                    </div>
+                    <p>Uses gravitational lensing to magnify background stars</p>
+                    <div class="method-stats">
+                        <span class="success-rate">~3% of discoveries</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-section">
+                <h3>Timeline of Discoveries</h3>
+                <div class="discovery-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1992</div>
+                        <div class="timeline-content">First exoplanets discovered around pulsar PSR B1257+12</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1995</div>
+                        <div class="timeline-content">51 Pegasi b - First planet around sun-like star</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2009</div>
+                        <div class="timeline-content">Kepler Space Telescope launches</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-content">Proxima Centauri b discovered - nearest exoplanet</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">6,000+ confirmed exoplanets milestone</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Play Section -->
+    <section id="play" class="section">
+        <div class="container">
+            <h2 class="section-title">Exoplanet Games</h2>
+            
+            <div class="game-selection">
+                <div class="game-card active" data-game="hunter">
+                    <h3>🔭 Exoplanet Hunter</h3>
+                    <p>Control a virtual telescope to discover new worlds</p>
+                    <div class="game-stats">
+                        <span>Score: <span id="hunter-score">0</span></span>
+                        <span>Discoveries: <span id="hunter-discoveries">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="guess">
+                    <h3>🎯 Guess the Planet</h3>
+                    <p>Analyze light curves and identify planet types</p>
+                    <div class="game-stats">
+                        <span>Correct: <span id="guess-correct">0</span></span>
+                        <span>Streak: <span id="guess-streak">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exoplanet Hunter Game -->
+            <div id="hunter-game" class="game-container active">
+                <div class="telescope-view">
+                    <div class="telescope-controls">
+                        <button id="scan-button" class="btn btn--primary">Scan Star Field</button>
+                        <div class="telescope-status">
+                            <span>Telescope Status: <span id="telescope-status">Ready</span></span>
+                        </div>
+                    </div>
+                    <div class="star-field" id="star-field">
+                        <!-- Stars will be generated by JavaScript -->
+                    </div>
+                </div>
+                <div class="discovery-panel">
+                    <h4>Recent Discoveries</h4>
+                    <div id="discoveries-list"></div>
+                </div>
+            </div>
+
+            <!-- Guess the Planet Game -->
+            <div id="guess-game" class="game-container">
+                <div class="guess-interface">
+                    <div class="light-curve-display">
+                        <h4>Mystery Light Curve</h4>
+                        <canvas id="mystery-curve" width="400" height="200"></canvas>
+                    </div>
+                    <div class="guess-options">
+                        <h4>What type of planet caused this transit?</h4>
+                        <div class="planet-options">
+                            <button class="planet-option" data-type="Earth-like">🌍 Earth-like</button>
+                            <button class="planet-option" data-type="Super-Earth">🌎 Super-Earth</button>
+                            <button class="planet-option" data-type="Hot Jupiter">🪐 Hot Jupiter</button>
+                        </div>
+                        <div id="guess-feedback"></div>
+                        <button id="next-question" class="btn btn--secondary" style="display: none;">Next Question</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements-panel">
+                <h3>Achievements</h3>
+                <div class="achievement-list" id="achievement-list">
+                    <!-- Achievements will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="section">
+        <div class="container">
+            <h2 class="section-title">Light Curve Analysis Tool</h2>
+            
+            <div class="tools-interface">
+                <div class="tool-modes">
+                    <button class="mode-btn active" data-mode="simulation">Simulation Mode</button>
+                    <button class="mode-btn" data-mode="analysis">Analysis Mode</button>
+                </div>
+
+                <!-- Simulation Mode -->
+                <div id="simulation-mode" class="tool-panel active">
+                    <div class="parameter-controls">
+                        <h3>Planet Parameters</h3>
+                        <div class="parameter-group">
+                            <label for="planet-radius">Planet Radius (Earth radii):</label>
+                            <input type="range" id="planet-radius" min="0.5" max="20" value="1" step="0.1">
+                            <span id="radius-value">1.0</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="orbital-distance">Orbital Distance (AU):</label>
+                            <input type="range" id="orbital-distance" min="0.01" max="2" value="0.1" step="0.01">
+                            <span id="distance-value">0.10</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="inclination">Inclination (degrees):</label>
+                            <input type="range" id="inclination" min="85" max="95" value="90" step="0.5">
+                            <span id="inclination-value">90.0</span>
+                        </div>
+                        <button id="generate-curve" class="btn btn--primary">Generate Light Curve</button>
+                    </div>
+                    
+                    <div class="simulation-results">
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="simulated-curve"></canvas>
+                        </div>
+                        <div class="calculated-params">
+                            <h4>Calculated Parameters</h4>
+                            <div class="param-grid">
+                                <div class="param-item">
+                                    <span class="param-label">Transit Depth:</span>
+                                    <span class="param-value" id="transit-depth">-</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">Transit Duration:</span>
+                                    <span class="param-value" id="transit-duration">-</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">Orbital Period:</span>
+                                    <span class="param-value" id="orbital-period">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Mode -->
+                <div id="analysis-mode" class="tool-panel">
+                    <div class="upload-section">
+                        <h3>Upload Light Curve Data</h3>
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="file-input" accept=".csv,.txt" style="display: none;">
+                            <div class="upload-prompt">
+                                <span>📁 Drop CSV file here or click to upload</span>
+                                <small>Format: Time, Flux columns</small>
+                            </div>
+                        </div>
+                        <button class="btn btn--secondary" onclick="loadSampleData()">Load Sample Data</button>
+                    </div>
+                    
+                    <div class="analysis-results" style="display: none;">
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="analysis-chart"></canvas>
+                        </div>
+                        <div class="detection-results">
+                            <h4>AI Detection Results</h4>
+                            <div class="detection-confidence">
+                                <span>Planet Detection Probability: </span>
+                                <span class="confidence-score" id="detection-confidence">-</span>
+                            </div>
+                            <div class="extracted-params">
+                                <div class="param-grid">
+                                    <div class="param-item">
+                                        <span class="param-label">Planet Radius:</span>
+                                        <span class="param-value" id="extracted-radius">-</span>
+                                    </div>
+                                    <div class="param-item">
+                                        <span class="param-label">Period:</span>
+                                        <span class="param-value" id="extracted-period">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="section">
+        <div class="container">
+            <h2 class="section-title">Community & Latest Discoveries</h2>
+            
+            <div class="community-grid">
+                <div class="news-feed">
+                    <h3>🔬 Latest Discoveries</h3>
+                    <div class="news-list" id="news-list">
+                        <!-- News items will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="citizen-science">
+                    <h3>🌟 Citizen Science</h3>
+                    <div class="science-task">
+                        <h4>Classify Light Curves</h4>
+                        <p>Help astronomers identify potential planet transits in real data</p>
+                        <div class="task-interface">
+                            <canvas id="classification-curve" width="300" height="150"></canvas>
+                            <div class="classification-options">
+                                <button class="classify-btn" data-classification="planet">🪐 Planet Transit</button>
+                                <button class="classify-btn" data-classification="binary">⭐ Binary Star</button>
+                                <button class="classify-btn" data-classification="noise">📊 Noise/Other</button>
+                            </div>
+                            <div class="task-stats">
+                                <span>Classifications Made: <span id="classifications-count">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="discussion-forum">
+                    <h3>💬 Discussion Forum</h3>
+                    <div class="forum-topics">
+                        <div class="topic-item">
+                            <h4>JWST Observations of K2-18b</h4>
+                            <p>Latest findings on atmospheric composition...</p>
+                            <div class="topic-meta">
+                                <span>42 replies</span> • <span>2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="topic-item">
+                            <h4>TRAPPIST-1 System Update</h4>
+                            <p>New models suggest better habitability prospects...</p>
+                            <div class="topic-meta">
+                                <span>18 replies</span> • <span>5 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn--outline">Join Discussion</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Planet Details -->
+    <div id="planet-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <h3 id="modal-planet-name"></h3>
+                <div class="planet-details">
+                    <div class="planet-visual">
+                        <div class="planet-render" id="modal-planet-render"></div>
+                    </div>
+                    <div class="planet-info">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Host Star:</span>
+                                <span class="info-value" id="modal-star"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Radius:</span>
+                                <span class="info-value" id="modal-radius"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Mass:</span>
+                                <span class="info-value" id="modal-mass"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Orbital Period:</span>
+                                <span class="info-value" id="modal-period"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Distance from Star:</span>
+                                <span class="info-value" id="modal-distance"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Temperature:</span>
+                                <span class="info-value" id="modal-temperature"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Discovery Method:</span>
+                                <span class="info-value" id="modal-method"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Discovery Year:</span>
+                                <span class="info-value" id="modal-year"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Habitability Score:</span>
+                                <span class="info-value" id="modal-habitability"></span>
+                            </div>
+                        </div>
+                        <div class="planet-description">
+                            <p id="modal-description"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

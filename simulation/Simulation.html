@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Milky Way Galaxy - Real Exoplanet Discovery Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bg-music" loop>
+  <!--<source src="audio/bgmusic.mp3" type="audio/mpeg">-->
+  <source src="audio/bgmusic.ogg" type="audio/ogg">
+</audio>
+
+<!-- Sound Icon -->
+<div id="sound-icon" class="sound-icon">
+  <img id="sound-img" src="assets/icons/sound-on.png" alt="Sound On">
+</div>
+
+
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Loading Galaxy Data...</h2>
+            <p>Preparing 3D visualization of the Milky Way with real exoplanet discoveries</p>
+            <div class="loading-stats">
+                <div class="stat-item">
+                    <span class="stat-number">8,722</span>
+                    <span class="stat-label">Host Stars</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10,086</span>
+                    <span class="stat-label">Exoplanets</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3,611</span>
+                    <span class="stat-label">Kepler</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5,111</span>
+                    <span class="stat-label">TESS</span>
+                </div>
+            </div>
+            <div class="loading-progress">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <span id="progressText">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Top Controls -->
+        <header class="controls-header">
+            <div class="controls-container">
+                <div class="logo-section">
+                    <h1>Milky Way Explorer</h1>
+                    <p>Real Exoplanet Discovery Locations</p>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Telescope Source:</label>
+                    <div class="filter-buttons">
+                        <button id="filterAll" class="btn btn--primary btn--sm active" data-filter="all">
+                            All (<span id="countAll">0</span>)
+                        </button>
+                        <button id="filterKepler" class="btn btn--outline btn--sm" data-filter="Kepler">
+                            Kepler (<span id="countKepler">0</span>)
+                        </button>
+                        <button id="filterTESS" class="btn btn--outline btn--sm" data-filter="TESS">
+                            TESS (<span id="countTESS">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Status:</label>
+                    <div class="filter-buttons">
+                        <button id="statusAll" class="btn btn--primary btn--sm active" data-status="all">
+                            All
+                        </button>
+                        <button id="statusConfirmed" class="btn btn--outline btn--sm" data-status="CONFIRMED">
+                            Confirmed (<span id="countConfirmed">0</span>)
+                        </button>
+                        <button id="statusCandidate" class="btn btn--outline btn--sm" data-status="CANDIDATE">
+                            Candidate (<span id="countCandidate">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button id="resetView" class="btn btn--secondary btn--sm">
+                        Reset View
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3D Visualization Container -->
+        <main class="canvas-container">
+            <canvas id="threejs-canvas"></canvas>
+            
+            <!-- Star Tooltip -->
+            <div id="tooltip" class="tooltip hidden">
+                <div class="tooltip-content">
+                    <h4 id="tooltipName"></h4>
+                    <div class="tooltip-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Telescope:</span>
+                            <span id="tooltipSource" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status:</span>
+                            <span id="tooltipStatus" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Planets:</span>
+                            <span id="tooltipPlanets" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Avg Planet Radius:</span>
+                            <span id="tooltipRadius" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Distance from Earth:</span>
+                            <span id="tooltipDistance" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Galaxy Arm:</span>
+                            <span id="tooltipArm" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Observer Info -->
+            <div id="centerInfo" class="center-info">
+                <h3>Observer</h3>
+                <p>Solar System (Earth)</p>
+                <span class="center-distance">Looking outward at the Milky Way</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <h4>Star Colors</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="color-dot kepler-color"></span>
+                        <span class="legend-text">Kepler Discoveries</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot tess-color"></span>
+                        <span class="legend-text">TESS Discoveries</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot background-color"></span>
+                        <span class="legend-text">Background Galaxy Stars</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot observer-color"></span>
+                        <span class="legend-text">Viewpoint: Solar System</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Info Panel -->
+        <footer class="info-panel">
+            <div class="info-content">
+                <div class="info-section">
+                    <div class="info-item">
+                        <span class="info-label">Visible Systems:</span>
+                        <span id="visibleCount" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Total Systems:</span>
+                        <span id="totalCount" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Background Stars:</span>
+                        <span class="info-value">15,000</span>
+                    </div>
+                </div>
+                <div class="info-instructions">
+                    <span>Drag to orbit around Solar System view • Scroll to zoom • Hover over colored stars for details</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
